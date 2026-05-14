@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Recinzione — Piano lavoro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF8F5;
+  --paper: #FFFFFF;
+  --ink: #1A1A18;
+  --ink-soft: #4A4A44;
+  --ink-faint: #9A9A90;
+  --rust: #B84C1E;
+  --rust-light: #F2E8E2;
+  --green: #2D6A3F;
+  --green-light: #E4F0E8;
+  --amber: #C47D0E;
+  --amber-light: #FDF3DC;
+  --border: #D8D4CC;
+  --radius: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  padding-bottom: 100px;
+}
+
+/* ── NAV ── */
+.tab-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--ink);
+  display: flex;
+  border-top: 2px solid var(--rust);
+  z-index: 200;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 4px 8px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--ink-faint);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  gap: 4px;
+  transition: color 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab-btn .tab-icon { font-size: 18px; line-height: 1; }
+.tab-btn.active { color: var(--rust); }
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── HEADER ── */
+.header {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 28px 20px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--rust);
+}
+.header-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #FAF8F5;
+}
+.header-title span { color: var(--rust); }
+.progress-bar-wrap {
+  margin-top: 14px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 3px;
+  height: 5px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--rust);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+.progress-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: rgba(250,248,245,0.5);
+  margin-top: 6px;
+}
+
+/* ── UTILS ── */
+.section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.intro-card {
+  margin: 20px 16px 0;
+  background: var(--amber-light);
+  border: 1px solid #E8C97A;
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.intro-card-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.intro-card p { font-size: 14px; color: #4A3800; line-height: 1.55; }
+
+/* ── CARD GENERICA ── */
+.card {
+  margin: 8px 16px 0;
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.card.complete { border-color: var(--green); background: var(--green-light); }
+
+/* ── ACCORDION ── */
+.acc-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 14px 12px;
+  gap: 12px;
+  cursor: pointer;
+}
+.acc-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--border);
+  min-width: 36px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.card.complete .acc-num { color: var(--green); }
+.acc-title-wrap { flex: 1; }
+.acc-name {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.card.complete .acc-name { color: var(--green); }
+.acc-meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+.acc-chevron { font-size: 20px; color: var(--ink-faint); transition: transform 0.25s ease; }
+.card.open .acc-chevron { transform: rotate(90deg); }
+.acc-body { display: none; border-top: 1px solid var(--border); }
+.card.open .acc-body { display: block; }
+.card.complete .acc-body { border-top-color: rgba(45,106,63,0.25); }
+
+/* ── CHECK ITEM ── */
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background 0.15s;
+}
+.check-item:last-child { border-bottom: none; }
+.check-item:active { background: rgba(0,0,0,0.03); }
+.check-box {
+  width: 28px; height: 28px; min-width: 28px;
+  border: 2px solid var(--border);
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.18s;
+  background: white;
+  margin-top: 1px;
+}
+.check-box svg { opacity: 0; transform: scale(0.5); transition: all 0.18s; }
+.check-item.done .check-box { background: var(--green); border-color: var(--green); }
+.check-item.done .check-box svg { opacity: 1; transform: scale(1); }
+.check-text { flex: 1; }
+.check-label { font-size: 15px; color: var(--ink); line-height: 1.4; transition: color 0.18s; }
+.check-item.done .check-label { color: var(--ink-faint); text-decoration: line-through; text-decoration-color: rgba(0,0,0,0.25); }
+.check-sub { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-faint); margin-top: 2px; line-height: 1.4; }
+
+/* ── RADIO ── */
+.q-block { padding: 14px 14px 14px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+.q-block:last-of-type { border-bottom: none; }
+.q-label { font-size: 15px; color: var(--ink); font-weight: 500; margin-bottom: 3px; }
+.q-hint { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-faint); margin-bottom: 10px; line-height: 1.4; }
+.radio-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.radio-btn {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.18s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.radio-btn.sel-ok { background: var(--green-light); border-color: var(--green); color: var(--green); font-weight: 600; }
+.radio-btn.sel-warn { background: var(--rust-light); border-color: var(--rust); color: var(--rust); font-weight: 600; }
+.radio-btn.sel-mid { background: var(--amber-light); border-color: var(--amber); color: var(--amber); font-weight: 600; }
+
+/* ── STEPPER ── */
+.stepper {
+  display: flex; align-items: center;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  overflow: hidden; width: fit-content; background: var(--bg);
+}
+.stepper-btn {
+  width: 48px; height: 44px; background: none; border: none;
+  font-size: 22px; color: var(--ink-soft); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.stepper-btn:active { background: var(--border); }
+.stepper-val {
+  min-width: 48px; text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 20px; font-weight: 600; color: var(--ink);
+  border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+  padding: 8px 4px;
+}
+.stepper-val.nonzero { color: var(--rust); }
+
+/* ── NOTE ── */
+.note-block { padding: 12px 14px 14px; border-top: 1px dashed var(--border); }
+.note-label-sm {
+  font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-faint); margin-bottom: 6px;
+}
+textarea {
+  width: 100%; background: var(--bg);
+  border: 1.5px solid var(--border); border-radius: 6px;
+  padding: 10px 12px;
+  font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; color: var(--ink);
+  resize: none; min-height: 68px; outline: none; transition: border-color 0.18s;
+}
+textarea:focus { border-color: var(--rust); }
+textarea::placeholder { color: var(--ink-faint); font-style: italic; }
+
+/* ── RIEPILOGO SOPRALLUOGO ── */
+.rie-card {
+  background: var(--ink); color: var(--bg);
+  border-radius: var(--radius); padding: 20px 16px; margin-top: 10px;
+}
+.rie-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; color: #FAF8F5; margin-bottom: 16px;
+}
+.rie-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.rie-row:last-child { border-bottom: none; padding-bottom: 0; }
+.rie-icon { font-size: 16px; min-width: 22px; margin-top: 1px; }
+.rie-main { font-size: 14px; color: #FAF8F5; line-height: 1.45; }
+.rie-sub { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: rgba(250,248,245,0.45); margin-top: 3px; line-height: 1.4; }
+.rie-empty { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: rgba(250,248,245,0.3); text-align: center; padding: 16px 0 4px; }
+
+/* ── WEEKEND CARD ── */
+.weekend-card {
+  margin: 8px 16px 0;
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.weekend-card.complete { border-color: var(--green); }
+.wk-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 14px 12px; cursor: pointer;
+}
+.wk-badge {
+  background: var(--ink); color: var(--bg);
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  font-weight: 600; letter-spacing: 0.1em;
+  padding: 4px 10px; border-radius: 20px;
+  white-space: nowrap;
+}
+.weekend-card.complete .wk-badge { background: var(--green); }
+.wk-title-wrap { flex: 1; }
+.wk-name { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--ink); }
+.weekend-card.complete .wk-name { color: var(--green); }
+.wk-meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+.wk-chevron { font-size: 20px; color: var(--ink-faint); transition: transform 0.25s; }
+.weekend-card.open .wk-chevron { transform: rotate(90deg); }
+.wk-body { display: none; border-top: 1px solid var(--border); }
+.weekend-card.open .wk-body { display: block; }
+
+.day-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--ink-faint); padding: 10px 14px 4px;
+}
+
+/* ── GATE ── */
+.gate-block {
+  margin: 4px 14px 12px;
+  background: var(--amber-light);
+  border: 1px solid #E8C97A;
+  border-left: 3px solid var(--amber);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.gate-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--amber); margin-bottom: 4px; font-weight: 600; }
+.gate-text { font-size: 13px; color: #4A3800; line-height: 1.5; }
+
+/* ── ACQUISTI ── */
+.acquisto-group { margin: 18px 16px 0; }
+.acquisto-group-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--rust); font-weight: 600; margin-bottom: 8px;
+  padding-left: 2px;
+}
+.acq-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px;
+  background: var(--paper); border: 1.5px solid var(--border);
+  border-radius: 8px; margin-bottom: 8px;
+  cursor: pointer; -webkit-user-select: none; user-select: none;
+  transition: background 0.15s;
+}
+.acq-item:active { background: var(--bg); }
+.acq-item.done { background: var(--green-light); border-color: var(--green); }
+.acq-box {
+  width: 28px; height: 28px; min-width: 28px;
+  border: 2px solid var(--border); border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  background: white; transition: all 0.18s; margin-top: 1px;
+}
+.acq-box svg { opacity: 0; transform: scale(0.5); transition: all 0.18s; }
+.acq-item.done .acq-box { background: var(--green); border-color: var(--green); }
+.acq-item.done .acq-box svg { opacity: 1; transform: scale(1); }
+.acq-text { flex: 1; }
+.acq-name { font-size: 15px; color: var(--ink); font-weight: 500; }
+.acq-item.done .acq-name { color: var(--ink-faint); text-decoration: line-through; }
+.acq-qty { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--rust); margin-top: 1px; }
+.acq-item.done .acq-qty { color: var(--ink-faint); }
+.acq-note { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-faint); margin-top: 2px; line-height: 1.4; }
+
+/* ── GATE QUALITÀ ── */
+.gate-q-item {
+  margin: 8px 16px 0;
+  background: var(--paper); border: 1.5px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+}
+.gate-q-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px; cursor: pointer;
+}
+.gate-q-dot {
+  width: 12px; height: 12px; min-width: 12px;
+  border-radius: 50%; background: var(--border); transition: background 0.2s;
+}
+.gate-q-item.passed .gate-q-dot { background: var(--green); }
+.gate-q-item.failed .gate-q-dot { background: var(--rust); }
+.gate-q-name { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--ink); flex: 1; }
+.gate-q-item.passed .gate-q-name { color: var(--green); }
+.gate-q-item.failed .gate-q-name { color: var(--rust); }
+.gate-q-chevron { font-size: 20px; color: var(--ink-faint); transition: transform 0.25s; }
+.gate-q-item.open .gate-q-chevron { transform: rotate(90deg); }
+.gate-q-body { display: none; border-top: 1px solid var(--border); padding: 12px 14px; }
+.gate-q-item.open .gate-q-body { display: block; }
+.gate-q-verifica { font-size: 14px; color: var(--ink-soft); margin-bottom: 10px; line-height: 1.5; }
+.gate-q-azioni { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--rust); line-height: 1.5; }
+.gate-q-btns { display: flex; gap: 8px; margin-top: 12px; }
+.gate-q-btn {
+  flex: 1; padding: 10px; border-radius: 8px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600;
+  border: 1.5px solid; cursor: pointer; text-align: center; transition: all 0.18s;
+  -webkit-user-select: none; user-select: none;
+}
+.gate-q-btn.pass { border-color: var(--green); color: var(--green); background: var(--green-light); }
+.gate-q-btn.fail { border-color: var(--rust); color: var(--rust); background: var(--rust-light); }
+.gate-q-btn.active-pass { background: var(--green); color: white; }
+.gate-q-btn.active-fail { background: var(--rust); color: white; }
+
+/* ── RESET ── */
+.reset-btn {
+  display: block; margin: 24px 16px 0; width: calc(100% - 32px);
+  background: none; border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 13px; font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-faint); cursor: pointer;
+}
+.reset-btn:active { background: var(--rust-light); color: var(--rust); border-color: var(--rust); }
+
+/* ── KIT PILLS ── */
+.kit-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.kit-pill {
+  background: var(--paper); border: 1.5px solid var(--border);
+  border-radius: 20px; padding: 8px 16px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink-soft);
+  cursor: pointer; transition: all 0.18s; user-select: none; -webkit-user-select: none;
+}
+.kit-pill.done { background: var(--green-light); border-color: var(--green); color: var(--green); text-decoration: line-through; }
+
+.zones-header { margin: 28px 16px 10px; display: flex; align-items: baseline; justify-content: space-between; }
+.zones-count { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-faint); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 1 — SOPRALLUOGO
+════════════════════════════════════════════ -->
+<div class="page active" id="page-sopralluogo">
+  <div class="header">
+    <div class="header-eyebrow">Recinzione · Passo 1 di 4</div>
+    <div class="header-title">Sopral<span>luogo</span></div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="pb-sopralluogo" style="width:0%"></div></div>
+    <div class="progress-label" id="pl-sopralluogo">rispondi alle domande per zona</div>
+  </div>
+
+  <div class="intro-card">
+    <div class="intro-card-label">⏱ Questo weekend · ~1–2 ore</div>
+    <p>Porta il telefono per le foto e un cacciavite per grattare. Compila ogni zona: il riepilogo finale si costruisce da solo.</p>
+  </div>
+
+  <div style="margin:20px 16px 0">
+    <div class="section-label">Cosa portare</div>
+    <div class="kit-pills" id="pillsContainer"></div>
+  </div>
+
+  <div class="zones-header">
+    <div class="section-label" style="margin:0">Zone da ispezionare</div>
+    <div class="zones-count" id="zonesCount">0 / 5 complete</div>
+  </div>
+
+  <div id="zonesContainer"></div>
+
+  <div style="margin:28px 16px 0">
+    <div class="section-label">Riepilogo automatico</div>
+    <div class="rie-card" id="riepilogoCard">
+      <div class="rie-card-title">Cosa hai trovato</div>
+      <div class="rie-empty" id="rieEmpty">Compila le zone per vedere il riepilogo.</div>
+      <div id="riepilogoBody"></div>
+    </div>
+  </div>
+
+  <button class="reset-btn" onclick="confirmReset('sopralluogo')">Cancella progressi sopralluogo</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 2 — PIANO WEEKEND
+════════════════════════════════════════════ -->
+<div class="page" id="page-piano">
+  <div class="header">
+    <div class="header-eyebrow">Recinzione · Passo 2 di 4</div>
+    <div class="header-title">Piano <span>weekend</span></div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="pb-piano" style="width:0%"></div></div>
+    <div class="progress-label" id="pl-piano">0 di 0 attività completate</div>
+  </div>
+  <div id="pianoContainer"></div>
+  <button class="reset-btn" onclick="confirmReset('piano')">Cancella progressi piano</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 3 — ACQUISTI
+════════════════════════════════════════════ -->
+<div class="page" id="page-acquisti">
+  <div class="header">
+    <div class="header-eyebrow">Recinzione · Passo 3 di 4</div>
+    <div class="header-title">Acqui<span>sti</span></div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="pb-acquisti" style="width:0%"></div></div>
+    <div class="progress-label" id="pl-acquisti">0 di 0 articoli</div>
+  </div>
+  <div id="acquistiContainer"></div>
+  <button class="reset-btn" onclick="confirmReset('acquisti')">Cancella progressi acquisti</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 4 — GATE QUALITÀ
+════════════════════════════════════════════ -->
+<div class="page" id="page-gate">
+  <div class="header">
+    <div class="header-eyebrow">Recinzione · Passo 4 di 4</div>
+    <div class="header-title">Gate <span>qualità</span></div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="pb-gate" style="width:0%"></div></div>
+    <div class="progress-label" id="pl-gate">verifica ogni step prima di andare avanti</div>
+  </div>
+  <div class="intro-card" style="margin-bottom:4px">
+    <div class="intro-card-label">Come usarli</div>
+    <p>Prima di passare allo step successivo, fai la verifica e segna Passa o Non passa. Se non passa, correggi prima di andare avanti.</p>
+  </div>
+  <div id="gateContainer"></div>
+  <button class="reset-btn" onclick="confirmReset('gate')">Cancella progressi gate</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB BAR
+════════════════════════════════════════════ -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('sopralluogo',this)">
+    <span class="tab-icon">🔍</span>Sopralluogo
+  </button>
+  <button class="tab-btn" onclick="switchTab('piano',this)">
+    <span class="tab-icon">📅</span>Piano
+  </button>
+  <button class="tab-btn" onclick="switchTab('acquisti',this)">
+    <span class="tab-icon">🛒</span>Acquisti
+  </button>
+  <button class="tab-btn" onclick="switchTab('gate',this)">
+    <span class="tab-icon">✅</span>Gate
+  </button>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// DATI
+// ══════════════════════════════════════
+var STORAGE_KEY = 'recinzione_v1';
+var state = {};
+try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) { state = {}; }
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {} }
+
+// ── ZONE SOPRALLUOGO ──
+var ZONES = [
+  { id:'z1', num:'1', name:'Cancello', meta:'3 m · parte mobile + stipiti' },
+  { id:'z2', num:'2', name:'Pannelli lisci', meta:'pannello 3 m + 3 pannelli 1×1 m' },
+  { id:'z3', num:'3', name:'Recinzione Lotto 1', meta:'~10 m · primo tratto' },
+  { id:'z4', num:'4', name:'Recinzione Lotto 2', meta:'~10 m · tratto centrale' },
+  { id:'z5', num:'5', name:'Recinzione Lotto 3', meta:'~10 m · tratto finale' }
+];
+
+var RADIO_QS = [
+  { id:'vernice', label:'Vernice esistente', hint:'Graffia con cacciavite — quanto regge?',
+    opts:[ {v:'regge',l:'Regge tutta',c:'ok'}, {v:'mista',l:'In parte',c:'mid'}, {v:'sfoglia',l:'Sfoglia ovunque',c:'warn'} ] },
+  { id:'strati', label:'Strati visibili', hint:'Guarda sui bordi tagliati o zone scheggiate',
+    opts:[ {v:'1',l:'1 strato',c:'ok'}, {v:'2',l:'2 strati',c:'mid'}, {v:'3p',l:'3+',c:'warn'} ] },
+  { id:'accesso', label:'Accesso smerigliatrice', hint:'Il disco 115 mm entra negli interspazi tra le bacchette?',
+    opts:[ {v:'si',l:'Sì ovunque',c:'ok'}, {v:'parz',l:'Solo in parte',c:'mid'}, {v:'no',l:'Non entra',c:'warn'} ] }
+];
+
+var PILLS = ['📱 Telefono', '🔧 Cacciavite', '✏️ Gesso/pennarello'];
+
+// ── PIANO WEEKEND ──
+var WEEKENDS = [
+  {
+    id:'wk1', badge:'Weekend 1', name:'Pannelli + Cancello',
+    meta:'Pannello 3 m, 3 pannelli 1×1, cancello',
+    sabato: [
+      { id:'w1s1', t:'08:00–08:30', label:'Preparazione area', sub:'DPI, teli, nastri, prolunga, smerigliatrice' },
+      { id:'w1s2', t:'08:30–11:00', label:'Sverniciatura a flessibile', sub:'Dischi a striscia/polifibra, spazzole metallo' },
+      { id:'w1s3', t:'11:00–12:00', label:'Rifinitura a mano', sub:'Carta P80–P120, eventuale P180' },
+      { id:'w1s4', t:'12:00–13:00', label:'Pulizia con acquaragia', sub:'Stracci, acquaragia' },
+      { id:'w1s5', t:'13:00–15:00', label:'Pausa + asciugatura', sub:'Ferro asciutto in tutti i punti' },
+      { id:'w1s6', t:'15:00–18:00', label:'1ª mano Kiron', sub:'Pennello per bordi, rullino spugna sui lisci' }
+    ],
+    domenica: [
+      { id:'w1d1', t:'08:00–09:00', label:'Controllo e micro-carteggio', sub:'Carta P220, straccio' },
+      { id:'w1d2', t:'09:00–12:00', label:'2ª mano Kiron', sub:'Pennello, rullino spugna' },
+      { id:'w1d3', t:'12:00–13:00', label:'Controllo finale', sub:'Pennello piccolo per ritocchi' }
+    ],
+    gate:'Tutte le superfici lisce: 2 mani uniformi, zero ferro a vista.'
+  },
+  {
+    id:'wk2', badge:'Weekend 2', name:'Lotto recinzione 1',
+    meta:'~10 m · primo tratto',
+    sabato: [
+      { id:'w2s1', t:'08:00–08:30', label:'Preparazione area', sub:'DPI, teli, nastri, prolunga' },
+      { id:'w2s2', t:'08:30–11:30', label:'Sverniciatura meccanica', sub:'Flessibile, spazzole, lamellare P80 su ruggine dura' },
+      { id:'w2s3', t:'11:30–12:00', label:'Carteggiata di uniformazione', sub:'Carta P80–P120' },
+      { id:'w2s4', t:'12:00–13:00', label:'Pulizia con acquaragia', sub:'Stracci, acquaragia' },
+      { id:'w2s5', t:'13:00–15:30', label:'Pausa + asciugatura', sub:'Ferro asciutto, soprattutto sotto e giunzioni' },
+      { id:'w2s6', t:'15:30–18:00', label:'1ª mano Kiron', sub:'Pennello normale + pennello radiatore' }
+    ],
+    domenica: [
+      { id:'w2d1', t:'08:00–09:00', label:'Controllo e correzione difetti', sub:'Carta P220, straccio' },
+      { id:'w2d2', t:'09:00–12:00', label:'2ª mano Kiron', sub:'Pennello normale + radiatore' },
+      { id:'w2d3', t:'12:00–13:00', label:'Verifica finale lotto', sub:'Pennello piccolo per ritocchi' }
+    ],
+    gate:'Lotto chiuso: nessuna ruggine attiva, 2 mani su tutte le parti esposte.'
+  },
+  {
+    id:'wk3', badge:'Weekend 3', name:'Lotto recinzione 2',
+    meta:'~10 m · tratto centrale',
+    sabato: [
+      { id:'w3s1', t:'08:00–08:30', label:'Preparazione area', sub:'DPI, teli, nastri, prolunga' },
+      { id:'w3s2', t:'08:30–11:30', label:'Sverniciatura meccanica', sub:'Flessibile, spazzole, lamellare P80 su ruggine dura' },
+      { id:'w3s3', t:'11:30–12:00', label:'Carteggiata di uniformazione', sub:'Carta P80–P120' },
+      { id:'w3s4', t:'12:00–13:00', label:'Pulizia con acquaragia', sub:'Stracci, acquaragia' },
+      { id:'w3s5', t:'13:00–15:30', label:'Pausa + asciugatura', sub:'Ferro asciutto, soprattutto sotto e giunzioni' },
+      { id:'w3s6', t:'15:30–18:00', label:'1ª mano Kiron', sub:'Pennello normale + pennello radiatore' }
+    ],
+    domenica: [
+      { id:'w3d1', t:'08:00–09:00', label:'Controllo e correzione difetti', sub:'Carta P220, straccio' },
+      { id:'w3d2', t:'09:00–12:00', label:'2ª mano Kiron', sub:'Pennello normale + radiatore' },
+      { id:'w3d3', t:'12:00–13:00', label:'Verifica finale lotto', sub:'Chiudi su montante o punto logico' }
+    ],
+    gate:'Chiusura su montante o punto logico; aspetto uniforme.'
+  },
+  {
+    id:'wk4', badge:'Weekend 4', name:'Lotto recinzione 3',
+    meta:'~10 m · tratto finale',
+    sabato: [
+      { id:'w4s1', t:'08:00–08:30', label:'Preparazione area', sub:'DPI, teli, nastri, prolunga' },
+      { id:'w4s2', t:'08:30–11:30', label:'Sverniciatura meccanica', sub:'Flessibile, spazzole, lamellare P80 su ruggine dura' },
+      { id:'w4s3', t:'11:30–12:00', label:'Carteggiata di uniformazione', sub:'Carta P80–P120' },
+      { id:'w4s4', t:'12:00–13:00', label:'Pulizia con acquaragia', sub:'Stracci, acquaragia' },
+      { id:'w4s5', t:'13:00–15:30', label:'Pausa + asciugatura', sub:'Ferro asciutto, soprattutto sotto e giunzioni' },
+      { id:'w4s6', t:'15:30–18:00', label:'1ª mano Kiron', sub:'Pennello normale + pennello radiatore' }
+    ],
+    domenica: [
+      { id:'w4d1', t:'08:00–09:00', label:'Controllo e correzione difetti', sub:'Carta P220, straccio' },
+      { id:'w4d2', t:'09:00–12:00', label:'2ª mano Kiron', sub:'Pennello normale + radiatore' },
+      { id:'w4d3', t:'12:00–13:00', label:'Verifica finale cantiere', sub:'Zero ferro a vista, 2 mani ovunque, tinta uniforme' }
+    ],
+    gate:'Fine recinzione: zero ferro a vista, 2 mani ovunque, tinta uniforme.'
+  }
+];
+
+// ── ACQUISTI ──
+var ACQUISTI = [
+  {
+    gruppo:'Acquisto 1 — prima del Weekend 1',
+    items:[
+      { id:'a1', nome:'Kiron San Marco 2,5 L', qty:'2 latte (5 L tot)', note:'1ª e 2ª mano pannelli + cancello; calibra la resa reale' },
+      { id:'a2', nome:'Acquaragia / diluente sintetico', qty:'5 L', note:'Diluizione leggera Kiron + pulizia stracci' },
+      { id:'a3', nome:'Dischi a striscia / polifibra 115 mm', qty:'4 pezzi', note:'Sverniciatura pannelli e cancello' },
+      { id:'a4', nome:'Carta abrasiva P80–P120', qty:'10 fogli', note:'Uniformare dopo flessibile' },
+      { id:'a5', nome:'Carta abrasiva P180–P220', qty:'5 fogli', note:'Rifinitura e micro-carteggio tra le mani' },
+      { id:'a6', nome:'Pennello radiatore', qty:'1', note:'Bacchette e interspazi recinzione' },
+      { id:'a7', nome:'Pennello medio (40–50 mm)', qty:'1', note:'Bordi, giunzioni, dettagli' },
+      { id:'a8', nome:'Rullino spugna + 2 ricambi', qty:'1 set', note:'Superfici lisce pannelli' },
+      { id:'a9', nome:'Teli protettivi', qty:'2', note:'Pavimenti e piante' },
+      { id:'a10', nome:'Nastro carta', qty:'2 rotoli', note:'Mascheratura' },
+      { id:'a11', nome:'Guanti, occhiali, maschera', qty:'1 set', note:'DPI obbligatori con flessibile' }
+    ]
+  },
+  {
+    gruppo:'Acquisto 2 — prima del Weekend 2',
+    items:[
+      { id:'b1', nome:'Dischi a striscia aggiuntivi 115 mm', qty:'+4 pezzi (tot ~8)', note:'Primo lotto recinzione' },
+      { id:'b2', nome:'Carta abrasiva P80–P120 aggiuntiva', qty:'+10 fogli', note:'Rifinitura recinzione' },
+      { id:'b3', nome:'Spazzole acciaio manuali', qty:'1–2', note:'Ruggine negli interspazi stretti' },
+      { id:'b4', nome:'Pennello di riserva', qty:'1', note:'Continuità lavoro' }
+    ]
+  },
+  {
+    gruppo:'Acquisto 3 — tra Weekend 2 e 3',
+    items:[
+      { id:'c1', nome:'Kiron aggiuntivo 2,5 L', qty:'1–2 latte', note:'In base alla resa reale vista sul campo' }
+    ]
+  },
+  {
+    gruppo:'Acquisto 4 — tra Weekend 3 e 4',
+    items:[
+      { id:'d1', nome:'Consumabili finali', qty:'se finiti', note:'Dischi, carta, rullini, nastri — non comprare prima' }
+    ]
+  }
+];
+
+// ── GATE QUALITÀ ──
+var GATES = [
+  {
+    id:'g1', nome:'Dopo flessibile',
+    verifica:'Nessuna crosta di ruggine o vernice che si stacca col dito. Solo materiale aderente.',
+    azione:'Torna con disco a striscia o spazzola finché resta solo materiale che regge al tocco.'
+  },
+  {
+    id:'g2', nome:'Dopo carteggiatura',
+    verifica:'Superficie opaca e abbastanza uniforme, senza solchi profondi visibili.',
+    azione:'Smussa con P80–P120. Non verniciare finché restano gradini profondi.'
+  },
+  {
+    id:'g3', nome:'Dopo pulizia acquaragia',
+    verifica:'Il dito non prende polvere e il ferro non è unto né appiccicoso.',
+    azione:'Ripassa con stracci e acquaragia pulita. Aspetta ancora prima di verniciare.'
+  },
+  {
+    id:'g4', nome:'Prima della 2ª mano',
+    verifica:'1ª mano completamente asciutta, non appiccica, non lascia segni. Colature grosse già spianate con P220.',
+    azione:'Aspetta ancora oppure correggi le colature con P220 prima di procedere.'
+  },
+  {
+    id:'g5', nome:'Fine lotto',
+    verifica:'Zero ferro a vista, 2 mani complete, tinta ed effetto Kiron uniformi in controluce.',
+    azione:'Ritocco immediato con pennello piccolo, o piccola mano aggiuntiva locale.'
+  }
+];
+
+// ══════════════════════════════════════
+// TAB
+// ══════════════════════════════════════
+function switchTab(name, btn) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('page-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ══════════════════════════════════════
+// HELPERS DOM
+// ══════════════════════════════════════
+function chk() {
+  return '<svg width="14" height="10" viewBox="0 0 14 10" fill="none"><polyline points="1,5 5,9 13,1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
+// ══════════════════════════════════════
+// BUILD: SOPRALLUOGO
+// ══════════════════════════════════════
+function buildSopralluogo() {
+  // pills
+  var pc = document.getElementById('pillsContainer');
+  PILLS.forEach(function(p) {
+    var key = 'pill_' + p;
+    var d = document.createElement('div');
+    d.className = 'kit-pill' + (state[key] ? ' done' : '');
+    d.textContent = p;
+    d.onclick = function() { d.classList.toggle('done'); state[key] = d.classList.contains('done'); save(); };
+    pc.appendChild(d);
+  });
+
+  // zone
+  var container = document.getElementById('zonesContainer');
+  ZONES.forEach(function(z) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.id = z.id;
+
+    var html = '<div class="acc-header" onclick="toggleCard(\'' + z.id + '\')">'
+      + '<div class="acc-num">' + z.num + '</div>'
+      + '<div class="acc-title-wrap"><div class="acc-name">' + z.name + '</div><div class="acc-meta">' + z.meta + '</div></div>'
+      + '<div class="acc-chevron">›</div></div>'
+      + '<div class="acc-body">';
+
+    // radio questions
+    RADIO_QS.forEach(function(q) {
+      var qkey = z.id + '_' + q.id;
+      html += '<div class="q-block"><div class="q-label">' + q.label + '</div>'
+        + '<div class="q-hint">' + q.hint + '</div>'
+        + '<div class="radio-group" id="rg-' + qkey + '">';
+      q.opts.forEach(function(o) {
+        var sel = state[qkey] === o.v ? ' sel-' + o.c : '';
+        html += '<div class="radio-btn' + sel + '" onclick="onRadio(\'' + qkey + '\',\'' + o.v + '\',\'' + o.c + '\',this)">' + o.l + '</div>';
+      });
+      html += '</div></div>';
+    });
+
+    // steppers
+    ['ruggine_sup','ruggine_prof'].forEach(function(sid) {
+      var qkey = z.id + '_' + sid;
+      var val = state[qkey] || 0;
+      var lbl = sid === 'ruggine_sup' ? 'Ruggine superficiale (n. punti)' : 'Ruggine profonda (n. punti)';
+      var hint = sid === 'ruggine_sup' ? 'Arancione, si toglie con spazzola' : 'Ferro butterato o che cede — valuta Rugistop';
+      html += '<div class="q-block"><div class="q-label">' + lbl + '</div>'
+        + '<div class="q-hint">' + hint + '</div>'
+        + '<div class="stepper">'
+        + '<button class="stepper-btn" onclick="onStepper(\'' + qkey + '\',-1)">−</button>'
+        + '<div class="stepper-val' + (val > 0 ? ' nonzero' : '') + '" id="sv-' + qkey + '">' + val + '</div>'
+        + '<button class="stepper-btn" onclick="onStepper(\'' + qkey + '\',1)">+</button>'
+        + '</div></div>';
+    });
+
+    // note
+    var nkey = z.id + '_note';
+    html += '<div class="note-block"><div class="note-label-sm">Note libere</div>'
+      + '<textarea id="ta-' + z.id + '" placeholder="tutto quello che vuoi ricordare su questa zona..." oninput="onNote(\'' + nkey + '\',this.value)">'
+      + (state[nkey] || '') + '</textarea></div>';
+
+    html += '</div>'; // acc-body
+    card.innerHTML = html;
+    container.appendChild(card);
+  });
+}
+
+function onRadio(qkey, val, color, el) {
+  state[qkey] = val;
+  save();
+  var group = el.parentElement;
+  group.querySelectorAll('.radio-btn').forEach(function(b) {
+    b.classList.remove('sel-ok','sel-mid','sel-warn');
+  });
+  el.classList.add('sel-' + color);
+  updateSopralluogo();
+}
+
+function onStepper(qkey, delta) {
+  var val = (state[qkey] || 0) + delta;
+  if(val < 0) val = 0;
+  if(val > 99) val = 99;
+  state[qkey] = val;
+  save();
+  var el = document.getElementById('sv-' + qkey);
+  if(el) { el.textContent = val; el.classList.toggle('nonzero', val > 0); }
+  updateSopralluogo();
+}
+
+function onNote(key, val) {
+  state[key] = val;
+  save();
+  updateSopralluogo();
+}
+
+function isZoneComplete(zid) {
+  return RADIO_QS.every(function(q) { return !!state[zid + '_' + q.id]; });
+}
+
+function updateSopralluogo() {
+  var total = ZONES.length * RADIO_QS.length;
+  var done = 0;
+  var zoneComplete = 0;
+  ZONES.forEach(function(z) {
+    RADIO_QS.forEach(function(q) { if(state[z.id + '_' + q.id]) done++; });
+    var c = isZoneComplete(z.id);
+    document.getElementById(z.id).classList.toggle('complete', c);
+    if(c) zoneComplete++;
+  });
+  var pct = total > 0 ? Math.round(done / total * 100) : 0;
+  document.getElementById('pb-sopralluogo').style.width = pct + '%';
+  document.getElementById('pl-sopralluogo').textContent = done + ' di ' + total + ' risposte date';
+  document.getElementById('zonesCount').textContent = zoneComplete + ' / ' + ZONES.length + ' complete';
+  buildRiepilogo();
+}
+
+function buildRiepilogo() {
+  var body = document.getElementById('riepilogoBody');
+  var empty = document.getElementById('rieEmpty');
+  body.innerHTML = '';
+  var rows = [];
+
+  var sfoglia = ZONES.filter(function(z){ return state[z.id+'_vernice']==='sfoglia'; }).map(function(z){return z.name;});
+  var mista   = ZONES.filter(function(z){ return state[z.id+'_vernice']==='mista'; }).map(function(z){return z.name;});
+  var regge   = ZONES.filter(function(z){ return state[z.id+'_vernice']==='regge'; }).map(function(z){return z.name;});
+
+  if(sfoglia.length) rows.push({ icon:'🔴', main:'<strong>' + sfoglia.length + ' zona/e da decapare completamente:</strong> ' + sfoglia.join(', '), sub:'Flessibile + dischi a striscia su tutta la superficie' });
+  if(mista.length)   rows.push({ icon:'🟡', main:'<strong>' + mista.length + ' zona/e con vernice parziale:</strong> ' + mista.join(', '), sub:'Decapa solo dove sfoglia, carteggia il resto e vernicia sopra' });
+  if(regge.length)   rows.push({ icon:'🟢', main:'<strong>' + regge.length + ' zona/e con vernice aderente:</strong> ' + regge.join(', '), sub:'Carteggia P80–P120 per mordente, poi Kiron diretto' });
+
+  var strati3 = ZONES.filter(function(z){ return state[z.id+'_strati']==='3p'; }).map(function(z){return z.name;});
+  if(strati3.length) rows.push({ icon:'⚠️', main:'<strong>3+ strati di vernice in:</strong> ' + strati3.join(', '), sub:'Flessibile farà più fatica — prevedi dischi extra' });
+
+  var totRS = 0, detRS = [];
+  var totRP = 0, detRP = [];
+  ZONES.forEach(function(z) {
+    var rs = state[z.id+'_ruggine_sup'] || 0;
+    var rp = state[z.id+'_ruggine_prof'] || 0;
+    if(rs > 0) { totRS += rs; detRS.push(z.name + ': ' + rs); }
+    if(rp > 0) { totRP += rp; detRP.push(z.name + ': ' + rp); }
+  });
+  if(totRS > 0) rows.push({ icon:'🟠', main:'<strong>' + totRS + ' punto/i con ruggine superficiale</strong>', sub:detRS.join(' · ') + ' — spazzola metallica, poi Kiron' });
+  if(totRP > 0) rows.push({ icon:'🔴', main:'<strong>' + totRP + ' punto/i con ruggine profonda → acquista Rugistop</strong>', sub:detRP.join(' · ') + ' — convertitore prima del Kiron' });
+  else {
+    var anyRP = ZONES.some(function(z){ return state[z.id+'_ruggine_prof'] !== undefined && state[z.id+'_ruggine_prof'] !== null; });
+    if(anyRP) rows.push({ icon:'✅', main:'Nessuna ruggine profonda trovata', sub:'Rugistop non necessario' });
+  }
+
+  var noAccess = ZONES.filter(function(z){ return state[z.id+'_accesso']==='no'; }).map(function(z){return z.name;});
+  var parzAccess = ZONES.filter(function(z){ return state[z.id+'_accesso']==='parz'; }).map(function(z){return z.name;});
+  if(noAccess.length) rows.push({ icon:'✋', main:'<strong>Flessibile non entra in:</strong> ' + noAccess.join(', '), sub:'Prevedi carta abrasiva a mano P80–P120 e spazzola manuale' });
+  if(parzAccess.length) rows.push({ icon:'🟡', main:'<strong>Accesso parziale flessibile in:</strong> ' + parzAccess.join(', '), sub:'Combina flessibile dove entra + carta a mano sugli interspazi' });
+
+  var noteZone = ZONES.filter(function(z){ return state[z.id+'_note'] && state[z.id+'_note'].trim().length > 0; });
+  if(noteZone.length) {
+    rows.push({ icon:'📝', main:'Note scritte per ' + noteZone.length + ' zona/e',
+      sub: noteZone.map(function(z){ var n=state[z.id+'_note'].trim(); return z.name+': «'+(n.length>60?n.substring(0,60)+'…':n)+'»'; }).join(' · ') });
+  }
+
+  if(rows.length === 0) { empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  rows.forEach(function(r) {
+    var div = document.createElement('div');
+    div.className = 'rie-row';
+    div.innerHTML = '<div class="rie-icon">' + r.icon + '</div><div><div class="rie-main">' + r.main + '</div>' + (r.sub ? '<div class="rie-sub">' + r.sub + '</div>' : '') + '</div>';
+    body.appendChild(div);
+  });
+}
+
+// ══════════════════════════════════════
+// BUILD: PIANO WEEKEND
+// ══════════════════════════════════════
+function buildPiano() {
+  var container = document.getElementById('pianoContainer');
+  WEEKENDS.forEach(function(wk) {
+    var card = document.createElement('div');
+    card.className = 'weekend-card';
+    card.id = wk.id;
+
+    var html = '<div class="wk-header" onclick="toggleWk(\'' + wk.id + '\')">'
+      + '<div class="wk-badge">' + wk.badge + '</div>'
+      + '<div class="wk-title-wrap"><div class="wk-name">' + wk.name + '</div><div class="wk-meta">' + wk.meta + '</div></div>'
+      + '<div class="wk-chevron">›</div></div>'
+      + '<div class="wk-body">';
+
+    html += '<div class="day-label">Sabato</div>';
+    wk.sabato.forEach(function(item) {
+      html += buildCheckItem(item.id, item.label, item.t + ' · ' + item.sub, 'piano');
+    });
+
+    html += '<div class="day-label" style="margin-top:4px">Domenica</div>';
+    wk.domenica.forEach(function(item) {
+      html += buildCheckItem(item.id, item.label, item.t + ' · ' + item.sub, 'piano');
+    });
+
+    html += '<div class="gate-block"><div class="gate-label">Gate chiusura weekend</div><div class="gate-text">' + wk.gate + '</div></div>';
+    html += '</div>'; // wk-body
+
+    card.innerHTML = html;
+    container.appendChild(card);
+  });
+  updatePiano();
+}
+
+function buildCheckItem(id, label, sub, prefix) {
+  var done = state[prefix + '_' + id] ? ' done' : '';
+  return '<div class="check-item' + done + '" onclick="toggleCheck(\'' + id + '\',\'' + prefix + '\',this)">'
+    + '<div class="check-box">' + chk() + '</div>'
+    + '<div class="check-text"><div class="check-label">' + label + '</div><div class="check-sub">' + sub + '</div></div>'
+    + '</div>';
+}
+
+function toggleCheck(id, prefix, el) {
+  el.classList.toggle('done');
+  state[prefix + '_' + id] = el.classList.contains('done');
+  save();
+  if(prefix === 'piano') updatePiano();
+}
+
+function updatePiano() {
+  var allItems = [];
+  WEEKENDS.forEach(function(wk) {
+    wk.sabato.forEach(function(i){ allItems.push(i.id); });
+    wk.domenica.forEach(function(i){ allItems.push(i.id); });
+  });
+  var done = allItems.filter(function(id){ return state['piano_'+id]; }).length;
+  var pct = allItems.length > 0 ? Math.round(done / allItems.length * 100) : 0;
+  document.getElementById('pb-piano').style.width = pct + '%';
+  document.getElementById('pl-piano').textContent = done + ' di ' + allItems.length + ' attività completate';
+
+  WEEKENDS.forEach(function(wk) {
+    var all = wk.sabato.concat(wk.domenica);
+    var wkDone = all.every(function(i){ return state['piano_'+i.id]; });
+    document.getElementById(wk.id).classList.toggle('complete', wkDone);
+  });
+}
+
+function toggleWk(id) {
+  var card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+// ══════════════════════════════════════
+// BUILD: ACQUISTI
+// ══════════════════════════════════════
+function buildAcquisti() {
+  var container = document.getElementById('acquistiContainer');
+  ACQUISTI.forEach(function(grp) {
+    var section = document.createElement('div');
+    section.className = 'acquisto-group';
+    var html = '<div class="acquisto-group-label">' + grp.gruppo + '</div>';
+    grp.items.forEach(function(item) {
+      var done = state['acq_' + item.id] ? ' done' : '';
+      html += '<div class="acq-item' + done + '" onclick="toggleAcq(\'' + item.id + '\',this)">'
+        + '<div class="acq-box">' + chk() + '</div>'
+        + '<div class="acq-text">'
+        + '<div class="acq-name">' + item.nome + '</div>'
+        + '<div class="acq-qty">' + item.qty + '</div>'
+        + '<div class="acq-note">' + item.note + '</div>'
+        + '</div></div>';
+    });
+    section.innerHTML = html;
+    container.appendChild(section);
+  });
+  updateAcquisti();
+}
+
+function toggleAcq(id, el) {
+  el.classList.toggle('done');
+  state['acq_' + id] = el.classList.contains('done');
+  save();
+  updateAcquisti();
+}
+
+function updateAcquisti() {
+  var all = [];
+  ACQUISTI.forEach(function(g){ g.items.forEach(function(i){ all.push(i.id); }); });
+  var done = all.filter(function(id){ return state['acq_'+id]; }).length;
+  var pct = all.length > 0 ? Math.round(done / all.length * 100) : 0;
+  document.getElementById('pb-acquisti').style.width = pct + '%';
+  document.getElementById('pl-acquisti').textContent = done + ' di ' + all.length + ' articoli acquistati';
+}
+
+// ══════════════════════════════════════
+// BUILD: GATE QUALITÀ
+// ══════════════════════════════════════
+function buildGate() {
+  var container = document.getElementById('gateContainer');
+  GATES.forEach(function(g) {
+    var div = document.createElement('div');
+    div.className = 'gate-q-item';
+    div.id = 'gq-' + g.id;
+    var st = state['gate_' + g.id];
+    if(st === 'pass') div.classList.add('passed');
+    if(st === 'fail') div.classList.add('failed');
+
+    var passActive = st === 'pass' ? ' active-pass' : '';
+    var failActive = st === 'fail' ? ' active-fail' : '';
+
+    div.innerHTML = '<div class="gate-q-header" onclick="toggleGate(\'' + g.id + '\')">'
+      + '<div class="gate-q-dot"></div>'
+      + '<div class="gate-q-name">' + g.nome + '</div>'
+      + '<div class="gate-q-chevron">›</div></div>'
+      + '<div class="gate-q-body">'
+      + '<div class="gate-q-verifica">' + g.verifica + '</div>'
+      + '<div class="gate-q-azioni">Se non passa: ' + g.azione + '</div>'
+      + '<div class="gate-q-btns">'
+      + '<div class="gate-q-btn pass' + passActive + '" onclick="setGate(\'' + g.id + '\',\'pass\')">✓ Passa</div>'
+      + '<div class="gate-q-btn fail' + failActive + '" onclick="setGate(\'' + g.id + '\',\'fail\')">✗ Non passa</div>'
+      + '</div></div>';
+
+    container.appendChild(div);
+  });
+  updateGate();
+}
+
+function toggleGate(id) {
+  document.getElementById('gq-' + id).classList.toggle('open');
+}
+
+function setGate(id, val) {
+  state['gate_' + id] = val;
+  save();
+  var item = document.getElementById('gq-' + id);
+  item.classList.remove('passed','failed');
+  if(val === 'pass') item.classList.add('passed');
+  if(val === 'fail') item.classList.add('failed');
+  item.querySelectorAll('.gate-q-btn').forEach(function(b){ b.classList.remove('active-pass','active-fail'); });
+  if(val === 'pass') item.querySelector('.gate-q-btn.pass').classList.add('active-pass');
+  if(val === 'fail') item.querySelector('.gate-q-btn.fail').classList.add('active-fail');
+  updateGate();
+}
+
+function updateGate() {
+  var done = GATES.filter(function(g){ return state['gate_'+g.id] === 'pass'; }).length;
+  var pct = GATES.length > 0 ? Math.round(done / GATES.length * 100) : 0;
+  document.getElementById('pb-gate').style.width = pct + '%';
+  document.getElementById('pl-gate').textContent = done + ' di ' + GATES.length + ' gate superati';
+}
+
+// ══════════════════════════════════════
+// GENERIC TOGGLE
+// ══════════════════════════════════════
+function toggleCard(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+// ══════════════════════════════════════
+// RESET
+// ══════════════════════════════════════
+function confirmReset(section) {
+  if(confirm('Cancellare i progressi di questa sezione?')) {
+    if(section === 'sopralluogo') {
+      ZONES.forEach(function(z) {
+        RADIO_QS.forEach(function(q){ delete state[z.id+'_'+q.id]; });
+        delete state[z.id+'_ruggine_sup'];
+        delete state[z.id+'_ruggine_prof'];
+        delete state[z.id+'_note'];
+      });
+      PILLS.forEach(function(p){ delete state['pill_'+p]; });
+    } else if(section === 'piano') {
+      WEEKENDS.forEach(function(wk){
+        wk.sabato.concat(wk.domenica).forEach(function(i){ delete state['piano_'+i.id]; });
+      });
+    } else if(section === 'acquisti') {
+      ACQUISTI.forEach(function(g){ g.items.forEach(function(i){ delete state['acq_'+i.id]; }); });
+    } else if(section === 'gate') {
+      GATES.forEach(function(g){ delete state['gate_'+g.id]; });
+    }
+    save();
+    location.reload();
+  }
+}
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+buildSopralluogo();
+buildPiano();
+buildAcquisti();
+buildGate();
+updateSopralluogo();
+</script>
+</body>
+</html>
